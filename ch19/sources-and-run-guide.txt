@@ -1,0 +1,35 @@
+19-1 실습: DBMS_CRYPTO를 이용한 AES 암호화와 복호화
+
+교재: 홍형경, 오라클 SQL과 PL/SQL을 다루는 기술, 길벗.
+범위: 19장 데이터 암호화와 나만의 유틸리티 프로그램 > 01 데이터 암호화.
+
+1. 데이터 암호화 절
+https://thebook.io/006696/0622/
+2. DBMS_CRYPTO 사용 권한
+https://thebook.io/006696/0623/
+3. DBMS_CRYPTO 패키지 해부: AES 상수와 CBC 모드
+https://thebook.io/006696/0624/
+4. 패딩과 암호화 슈트
+https://thebook.io/006696/0625/
+5. ENCRYPT 함수: RAW 입력과 결과, typ/key/iv 매개변수
+https://thebook.io/006696/0626/
+6. Oracle Database 11g Release 2 PL/SQL Packages and Types Reference, DBMS_CRYPTO
+https://docs.oracle.com/cd/E11882_01/appdev.112/e40758/d_crypto.htm
+ENCRYPT/DECRYPT, RANDOMBYTES, AES256/CBC/PKCS5 및 문자-RAW 변환 사용법 확인.
+
+작성 구분: 교재의 별도 Self-Check 문항이나 예제를 그대로 옮긴 코드가 아니다.
+위 절에서 다룬 기능을 바탕으로 이번 과제용으로 작성한 재현 실습이다.
+19-1은 이 제출물 안에서 붙인 실습 번호다.
+
+실습 구성: 난수 32바이트 키와 16바이트 IV 생성, 문자열을 AL32UTF8 RAW로 변환,
+AES-256/CBC/PKCS5 암호화, 동일 키와 IV로 복호화, 바이트 및 문자열 일치 검증.
+키와 IV가 매번 달라 암호문 HEX는 실행할 때마다 달라진다.
+익명 블록의 변수만 사용하며 기존 테이블 데이터를 변경하지 않는다.
+키는 실습 블록 안에서만 사용한다. 암호문을 영구 저장하거나 운영 키를 관리하는 예제는 아니다.
+
+실행 순서:
+ORA_USER에서 01-encrypt-decrypt-with-dbms-crypto.sql을 선택 없이 F5 실행한다.
+DBMS_CRYPTO 식별자/권한 오류가 있으면 SYS(SYSDBA)에서 00-grant-dbms-crypto-sys.sql을
+한 번 실행한 다음 ORA_USER에서 본 실습을 다시 실행한다.
+성공 기준: Original = decrypted: PASS 및 Ciphertext differs from plaintext: PASS.
+이 성공 기준은 예상 결과이며 실제 Oracle 실행 로그를 대신하지 않는다.
